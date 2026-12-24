@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM BREACH</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #ff0000;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            cursor: none;
+        }
+        #terminal {
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            text-shadow: 0 0 5px #ff0000;
+        }
+        #glitch {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.1) 0px,
+                rgba(255, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        #warning {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #000;
+            border: 3px solid #ff0000;
+            padding: 30px;
+            text-align: center;
+            display: none;
+            z-index: 10;
+            box-shadow: 0 0 30px #ff0000;
+            max-width: 90%;
+            width: 400px;
+        }
+        #warning h1 {
+            font-size: 24px;
+            margin: 0 0 10px;
+            color: #ff0000;
+            animation: blink 0.5s infinite;
+        }
+        #warning p {
+            font-size: 16px;
+            color: #fff;
+            margin: 10px 0;
+        }
+        #final {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #000;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            text-align: center;
+            display: none;
+            z-index: 20;
+            color: #00ff00;
+            font-size: 22px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        body.shake {
+            animation: shake 0.2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="glitch"></div>
+    <div id="terminal"></div>
+    <div id="warning">
+        <h1>⚠️ SYSTEM COMPROMISED ⚠️</h1>
+        <p>ALL FILES ENCRYPTED.</p>
+        <p>WEBCAM ACCESS GRANTED.</p>
+        <p id="countdown">INITIATING LOCKOUT IN 10...</p>
+    </div>
+    <div id="final">😂 YOU JUST GOT PRANKED 😂</div>
+
+    <script>
+        const lines = [
+            "[*] Initializing exploit payload...",
+            "[*] Target IP: 192.168.1.42",
+            "[*] Bypassing firewall...",
+            "[*] Accessing webcam...",
+            "[!] WEBCAM CAPTURE INITIATED",
+            "[*] Downloading sensitive data...",
+            "[*] C:\\Users\\Victim\\Documents\\passwords.txt",
+            "[*] C:\\Users\\Victim\\Pictures\\selfie.jpg",
+            "[*] C:\\Users\\Victim\\Desktop\\bank_statement.pdf",
+            "[*] Exfiltrating data to remote server...",
+            "[!] 100% COMPLETE",
+            "[!] SYSTEM LOCKOUT INITIATED",
+            "[!] YOU HAVE 10 SECONDS TO COMPLY"
+        ];
+
+        const terminal = document.getElementById('terminal');
+        const warning = document.getElementById('warning');
+        const final = document.getElementById('final');
+        const countdown = document.getElementById('countdown');
+        let i = 0;
+
+        function typeLine() {
+            if (i < lines.length) {
+                terminal.innerHTML += lines[i] + "\n";
+                i++;
+                setTimeout(typeLine, 400);
+            } else {
+                warning.style.display = 'block';
+                document.body.classList.add('shake');
+                startCountdown();
+            }
+        }
+
+        function startCountdown() {
+            let timeLeft = 10;
+            const interval = setInterval(() => {
+                timeLeft--;
+                countdown.innerText = `INITIATING LOCKOUT IN ${timeLeft}...`;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    warning.style.display = 'none';
+                    document.body.classList.remove('shake');
+                    final.style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        setTimeout(typeLine, 500);
+    </script>
+</body>
+</html>
